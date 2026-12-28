@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zhifan Li researches and builds LLM serving systems. Explore Snowflake’s inference client and agent framework, and SCode’s RISC-V assembler and virtual machine.">
+  <title>Zhifan Li · LLM Serving Systems</title>
+  <link rel="icon" href="assets/laptop.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="projects/projects.css">
+  <script defer src="site.js"></script>
+  <script defer src="projects/snowflake/inference.js"></script>
+  <script defer src="projects/scode/execution.js"></script>
+</head>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24">
+      <path d="M5.5 18.5 18 6M6 6h12v12"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M12 3.5v17m-7-7 7 7 7-7"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.32c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a10.94 10.94 0 0 1 5.73 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.74.11 3.03a4.43 4.43 0 0 1 1.18 3.07c0 4.4-2.68 5.36-5.23 5.65.41.36.78 1.05.78 2.12v3.15c0 .31.21.66.79.55A11.45 11.45 0 0 0 12 .8Z"/>
+    </symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap navbar">
+      <a class="brand" href="#home"><img src="assets/laptop.svg" width="38" height="38" alt="">Zhifan Li</a>
+      <nav aria-label="Main">
+        <a href="#home">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About me</a>
+      </nav>
+      <button type="button" class="theme" aria-label="Switch to dark mode" hidden>
+        <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+        <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap">
+        <div class="intro">
+          <p class="slogan">
+            <span aria-hidden="true">&gt;</span>
+            <span>People put the numbers on paper.
+              <span class="slogan-line">Go see for yourself if the machine’s running.<span class="cursor" aria-hidden="true">_</span></span>
+            </span>
+          </p>
+          <h1 id="intro">I’m <span>Zhifan Li</span>.</h1>
+          <p class="summary">I research and build LLM serving systems. I focus on inference performance and reliability across different workloads.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">View projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button secondary" href="https://github.com/Xiaobai2-2022"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="sequence" id="projects">
+      <div class="switcher" role="navigation" aria-label="Jump to section">
+        <a href="#snow" class="choice" id="tab-snow">
+          <img src="assets/snowflake.svg" alt="" width="48" height="48">
+          <span><small>Graduate research</small>Snowflake <span class="status">WiP</span></span>
+        </a>
+        <a href="#scode" class="choice" id="tab-scode">
+          <img src="assets/chip.svg" alt="" width="48" height="48">
+          <span><small>Assembly &amp; runtimes</small>SCode</span>
+        </a>
+        <a class="jump-about" href="#about">About me <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <article id="snow" class="chapter snowflake" aria-labelledby="snow-title">
+        <div class="feature">
+          <div class="story">
+            <p class="label"><span class="ordinal">01 / 02 &nbsp; · &nbsp; </span>Graduate research <span class="status">Work in progress</span></p>
+            <h2 id="snow-title">Snowflake</h2>
+            <p class="lead">I study how tool calls change the workload on an LLM server. I built a Python client to compare backends and trace request latency, token usage, and total task time.</p>
+            <div class="tags"><span>Python</span><span>LLM serving</span><span>Tool calling</span></div>
+            <div class="actions">
+              <a class="button primary" href="#snow-trace">Follow a request <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="source" href="https://github.com/Xiaobai2-2022/snowflake" aria-label="Snowflake on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </div>
+          <img class="cover-art" src="assets/snowflake-cover.png" decoding="async" width="1672" height="941" alt="A luminous snowflake above a stack of servers in the mountains.">
+          <a class="read-on" href="#snow-details">How Snowflake works <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="wrap reader" id="snow-details">
+          <aside aria-label="Snowflake contents">
+            <p class="label">Inside Snowflake</p>
+            <button class="topics-toggle" aria-controls="snow-topics" aria-expanded="false" type="button">
+              <span class="topic-count"></span><span class="topic-name">Snowflake sections</span>
+            </button>
+            <div class="topics" id="snow-topics">
+              <a href="#problem">Serving workload</a>
+              <a href="#design">Request path</a>
+              <a href="#measurement">Measurements</a>
+              <a href="#limits">Serving research</a>
+              <a href="#education">Programming education</a>
+              <a href="#snow-trace">Interactive demo</a>
+              <a href="#requests">Context growth</a>
+              <a href="#tool-budget">Tool budget</a>
+              <a href="#validation">Validation</a>
+            </div>
+          </aside>
+          <div class="panels">
+            <section class="panel prose" id="problem" aria-labelledby="problem-title">
+              <div class="panel-body">
+                <h3 id="problem-title">How much work does one task create?</h3>
+                <p class="opening">One model answers in a single call. Another asks for a tool. The agent runs it, sends back a longer prompt, and the server runs inference again.</p>
+                <figure class="request-paths">
+                  <div><strong>Direct answer</strong><div><span>Request 1</span><i>→</i><b>Answer</b></div></div>
+                  <div><strong>With a tool call</strong><div><span>Request 1</span><i>→</i><em>Tool</em><i>→</i><span>Request 2</span><i>→</i><b>Answer</b></div></div>
+                  <figcaption>Both paths start with the same input. Each request is a separate call to the model server.</figcaption>
+                </figure>
+                <p>I built Snowflake to compare these paths. I can switch backends while holding the input, tools, and validation rules fixed, then measure how long it takes to get a usable result.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="design" aria-labelledby="design-title">
+              <div class="panel-body">
+                <h3 id="design-title">From agent to model server</h3>
+                <p>Snowflake separates task logic, HTTP requests, and model execution.</p>
+                <ol class="pipeline">
+                  <li>
+                    <h4>Task agent</h4>
+                    <p>The <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/shared/src/shared/snowflake_agent.py">agent</a> chooses the messages and available tools. It receives an inference function, so I can change model clients without rewriting the task.</p>
+                  </li>
+                  <li>
+                    <h4>Inference client</h4>
+                    <p>My <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/llm-client/src/llm_client/client.py">Python client</a> sends a <code>POST</code> to <code>/v1/chat/completions</code> with separate connection and read timeouts. It checks the response and returns text, tool calls, elapsed time, and any token counts the server reports.</p>
+                  </li>
+                  <li>
+                    <h4>Model server</h4>
+                    <p>My <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/llm-client/src/llm_client/qwen.py">local adapters</a> target Qwen models served by Ollama. Other backends need a compatible API and support for the features the task uses, such as images or tool calls.</p>
+                  </li>
+                </ol>
+              </div>
+            </section>
+            <section class="panel prose" id="measurement" aria-labelledby="measurement-title">
+              <div class="panel-body">
+                <h3 id="measurement-title">Timing the whole task</h3>
+                <p>A fast first response can still lead to a slow task. I record each HTTP round trip and time the complete extraction separately.</p>
+                <dl class="terms">
+                  <div><dt>Request latency<code>elapsed_seconds</code></dt><dd>Time to receive the full response, including transport and server time.</dd></div>
+                  <div><dt>Token usage<code>usage</code></dt><dd>Prompt and completion token counts, when available. A follow-up request can include both the earlier conversation and new tool results.</dd></div>
+                  <div><dt>Task duration<code>time_elapsed</code></dt><dd>Time from preparing the input through the final validation step. It includes every inference request and any local tool work.</dd></div>
+                </dl>
+                <p>I’d compare latency and the share of usable answers under the same tool budget and validation rules.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="limits" aria-labelledby="limits-title">
+              <div class="panel-body">
+                <h3 id="limits-title">What happens under load?</h3>
+                <p class="opening">Can a model server process long documents while keeping short, interactive requests responsive?</p>
+                <div class="contrast">
+                  <div>
+                    <h4>What I can measure now</h4>
+                    <p>Snowflake records what the application sees. I can tell how many times it called the server, how long each call took, and how much context it sent when the server reports usage.</p>
+                  </div>
+                  <div>
+                    <h4>What I’d test next</h4>
+                    <p>I’d vary the mix of document and interactive requests, then compare throughput and 95th-percentile latency for each workload. Server-side traces would help separate queueing delays from model execution time.</p>
+                  </div>
+                </div>
+                <p class="research-note">Graduate research in progress. The mixed-load experiment is a proposed study.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="education" aria-labelledby="education-title">
+              <div class="panel-body">
+                <h3 id="education-title">What does a learner need to know?</h3>
+                <p>I study how people learn to code. I use Snowflake to identify what a programming example teaches and what it assumes students already know.</p>
+                <figure class="lesson">
+                  <div class="lesson-slides" aria-hidden="true">
+                    <small>Slide 08</small>
+                    <strong>Binary search</strong>
+                    <div class="array"><span>2</span><span>5</span><span>8</span><span>12</span><span>17</span></div>
+                    <small>Compare the middle value</small>
+                  </div>
+                  <figcaption>
+                    <strong>Prerequisite</strong> Sorted arrays
+                    <strong>Evidence</strong> Slide 8 halves the search interval. Slide 7 explains why the values must be sorted.
+                  </figcaption>
+                </figure>
+                <p>The <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/kc-extractor/src/kc_extractor/agent.py">extractor</a> sends slide text, an image, and nearby titles. It returns each concept with a description, prerequisites, and evidence.</p>
+                <p>Retrieving a missing prerequisite adds context and another inference request.</p>
+              </div>
+            </section>
+            <section class="panel walkthrough" id="snow-trace" aria-labelledby="snow-trace-title">
+              <div class="panel-body">
+                <div class="lab-intro">
+                  <p class="label">Snowflake &nbsp; · &nbsp; Interactive walkthrough</p>
+                  <h3 id="snow-trace-title">Inside an inference request</h3>
+                  <p class="lead">Follow one slide through the client and compare three possible responses.</p>
+                </div>
+                <div role="region" class="workbench" aria-label="Snowflake request walkthrough">
+                  <div class="bench-title">
+                    <span class="label">Sample trace</span>
+                    <div class="variants" role="group" aria-label="Response scenario">
+                      <button type="button" data-route="direct" aria-pressed="false">Direct answer</button>
+                      <button type="button" data-route="tool" aria-pressed="true">Tool call</button>
+                      <button type="button" data-route="invalid" aria-pressed="false">Invalid output</button>
+                    </div>
+                  </div>
+                  <div class="lab-body">
+                    <div class="lab-text" aria-live="polite" aria-atomic="true">
+                      <p class="label" id="stage-name">Step 1 of 4 · Client</p>
+                      <h4 id="stage-title">Send the input</h4>
+                      <p id="stage-copy">The agent sends slide 8 and nearby slide titles. The model can ask for another slide if it needs more context.</p>
+                    </div>
+                    <div class="console">
+                      <div class="bar"><i></i><span id="trace-title">Request 1</span></div>
+                      <pre id="payload">POST /v1/chat/completions
+
+slide       8
+input       text + image
+tool        retrieve_slides</pre>
+                    </div>
+                  </div>
+                  <div class="bench-controls">
+                    <button type="button" class="minor" id="prev" disabled>← Previous</button>
+                    <div class="dots" id="dots" aria-hidden="true"></div>
+                    <button type="button" class="advance" id="next">Next step →</button>
+                  </div>
+                </div>
+                <p class="bench-note"><strong id="trace-counts">1 request · 0 tool calls</strong> <span>Sample trace with no live model calls.</span></p>
+                <noscript><p class="bench-note">Enable JavaScript for the walkthrough. You can read the explanation below without it.</p></noscript>
+              </div>
+            </section>
+            <section class="panel prose" id="requests" aria-labelledby="requests-title">
+              <div class="panel-body">
+                <h3 id="requests-title">Why the next prompt grows</h3>
+                <p>The model can identify binary search from slide 8 alone. If it needs evidence for the sorted-array prerequisite, it can ask for slide 7 with an offset of <code>-1</code>.</p>
+                <figure class="context-flow">
+                  <div><strong>Request 1</strong><p><span>Original messages</span></p></div>
+                  <div><strong>Request 2</strong><p><span>Original messages</span><span>Tool call</span><span>Slide 7</span></p></div>
+                  <figcaption>The follow-up prompt includes the conversation so far.</figcaption>
+                </figure>
+                <p>The agent runs <code>retrieve_slides</code> locally and matches the result to the model’s tool call ID. It sends the extended conversation back to the server. Timing only the last request would miss the first round trip and the retrieval work.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="tool-budget" aria-labelledby="tool-budget-title">
+              <div class="panel-body">
+                <h3 id="tool-budget-title">Why the loop stops</h3>
+                <p>The extractor sets a limit on how many rounds can use tools. One response can ask for several tools. All of those calls count as one round.</p>
+                <figure class="flow">
+                  <ol>
+                    <li><span>Request 1</span><strong>Tools enabled</strong><small>First tool round</small></li>
+                    <li><span>Request 2</span><strong>Tools enabled</strong><small>Second tool round</small></li>
+                    <li><span>Request 3</span><strong>Final answer</strong><small>No tools offered</small></li>
+                  </ol>
+                  <figcaption>With a budget of two tool rounds, one extraction needs at most three inference requests.</figcaption>
+                </figure>
+                <p>The model can answer earlier. If it uses its entire budget, the final request omits the tool definitions. A further tool call ends the task with an error.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="validation" aria-labelledby="validation-title">
+              <div class="panel-body">
+                <h3 id="validation-title">When is an answer usable?</h3>
+                <p>The client rejects truncated responses and malformed tool calls. The extractor then checks the fields and types of each concept record.</p>
+                <figure class="listing result-comparison">
+                  <figcaption>Selected JSON fields</figcaption>
+                  <pre><code><b>Rejected</b>
+"prerequisites": "Sorted arrays"
+
+<b>Accepted</b>
+"prerequisites": ["Sorted arrays"]</code></pre>
+                </figure>
+                <p>Both values are legal JSON. The extractor expects a list of strings. Even a valid record can miss a prerequisite or cite the wrong slide, so it saves the retrieved slide numbers for review against the original lesson.</p>
+                <div class="sources">
+                  <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/kc-extractor/src/kc_extractor/agent.py">Agent loop ↗</a>
+                  <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/kc-extractor/src/kc_extractor/models.py">Data model ↗</a>
+                  <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/llm-client/src/llm_client/client.py">Inference client ↗</a>
+                </div>
+                <div class="closing">
+                  <a href="#snow"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg> Back to Snowflake</a>
+                  <a href="#scode">Next · SCode <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </article>
+      <article id="scode" class="chapter scode" aria-labelledby="scode-title">
+        <div class="feature">
+          <div class="story">
+            <p class="label"><span class="ordinal">02 / 02 &nbsp; · &nbsp; </span>Assembly &amp; runtimes</p>
+            <h2 id="scode-title">SCode</h2>
+            <p class="lead">My C++ assembler turns RISC-V instructions into machine code. The virtual machine lets you run one instruction at a time, inspect the registers, and undo a step.</p>
+            <div class="tags"><span>C++</span><span>RISC-V</span><span>Virtual machines</span></div>
+            <div class="actions">
+              <a class="button primary" href="#scode-vm">Step through a program <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="source" href="https://github.com/Xiaobai2-2022/scode" aria-label="SCode on GitHub">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </div>
+          <img class="cover-art" src="assets/scode-cover.png" loading="lazy" decoding="async" width="1672" height="941" alt="An amber processor suspended above a circuit in a desert canyon.">
+          <a class="read-on" href="#scode-details">How SCode works <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="wrap reader" id="scode-details">
+          <aside aria-label="SCode contents">
+            <p class="label">Inside SCode</p>
+            <button class="topics-toggle" aria-controls="scode-topics" aria-expanded="false" type="button">
+              <span class="topic-count"></span><span class="topic-name">SCode sections</span>
+            </button>
+            <div class="topics" id="scode-topics">
+              <a href="#example">A small program</a>
+              <a href="#assembly">The assembler</a>
+              <a href="#execution">Machine state</a>
+              <a href="#scope">Project scope</a>
+              <a href="#scode-vm">Interactive demo</a>
+              <a href="#encoding">Instruction fields</a>
+              <a href="#undo-step">Undo a step</a>
+              <a href="#commands">Run it locally</a>
+            </div>
+          </aside>
+          <div class="panels">
+            <section class="panel prose" id="example" aria-labelledby="example-title">
+              <div class="panel-body">
+                <h3 id="example-title">A small program you can inspect</h3>
+                <p>If a program gives the wrong answer, I can check the encoded instruction and inspect the registers before and after it runs.</p>
+                <p>SCode writes register numbers without an <code>x</code> prefix. The header selects the input format.</p>
+                <figure class="listing">
+                  <figcaption>sum.sca <a href="projects/scode/sum.sca" download="sum.sca" id="default-program">Download ↓</a></figcaption>
+                  <pre><code>SCode Assembly 0
+<b>addi</b> 1 0 10
+<b>addi</b> 2 0 5
+<b>add</b> 3 1 2
+<b>end</b></code></pre>
+                </figure>
+                <p>The first two instructions add constants to zero, putting 10 in <code>x1</code> and 5 in <code>x2</code>. The third writes their sum, 15, to <code>x3</code>. The last stops the machine.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="assembly" aria-labelledby="assembly-title">
+              <div class="panel-body">
+                <h3 id="assembly-title">Turning text into instruction words</h3>
+                <p>The <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/src/smakes/construct_risc_v.cpp">assembler</a> resolves symbolic labels in Assembly 1 into numeric branch and jump offsets. Assembly 0 already uses numbers, so the example goes straight to encoding.</p>
+                <figure class="flow">
+                  <ol>
+                    <li><span>01</span><strong>Assembly</strong><small>add 3 1 2</small></li>
+                    <li><span>02</span><strong>Encoding</strong><small>0x002081B3</small></li>
+                    <li><span>03</span><strong>Execution</strong><small>x3 ← 15</small></li>
+                  </ol>
+                  <figcaption>One addition, from source text to a 32-bit word to a register update.</figcaption>
+                </figure>
+                <p>The <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/src/smakes/generate_code.cpp">encoder</a> checks each operand and packs it into its assigned bits. This word identifies registers 1, 2, and 3. The machine reads their values at execution time.</p>
+                <p>The file contains an <code>SCode Binary</code> header and lines of binary digits. The simulator displays each word in hexadecimal.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="execution" aria-labelledby="execution-title">
+              <div class="panel-body">
+                <h3 id="execution-title">How the machine keeps state</h3>
+                <p>The <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/src/smakes/construct_state.cpp">loader</a> places instructions four bytes apart, starting at zero. Machine state includes the program counter, registers, memory, and I/O ports.</p>
+                <dl class="terms">
+                  <div><dt>Fetch</dt><dd>Read the word at the program counter, then advance the counter by four bytes.</dd></div>
+                  <div><dt>Decode</dt><dd>Read the opcode and function fields to select an operation, then extract the operands.</dd></div>
+                  <div><dt>Execute</dt><dd>Write an arithmetic result or branch to a new address. SCode also has instructions for I/O and termination.</dd></div>
+                </dl>
+                <p>Before a step, the <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/src/svm/svm.cpp">virtual machine</a> saves a snapshot. Undo restores it. The longer the history, the more memory those snapshots use.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="scope" aria-labelledby="scope-title">
+              <div class="panel-body">
+                <h3 id="scope-title">What’s implemented</h3>
+                <p class="opening">The current SCode toolchain starts with assembly. I can follow a program from its source file to a change in the virtual machine’s registers.</p>
+                <dl class="terms">
+                  <div><dt>Assembler</dt><dd>Accepts numeric operands or symbolic labels, resolves branch targets, and emits the instruction words.</dd></div>
+                  <div><dt>Virtual machine</dt><dd>Loads those words into memory. The interpreter steps through the program and saves earlier states for undo.</dd></div>
+                  <div><dt>Command interface</dt><dd>Lets me assemble a file, inspect the state, and move through the program from the <code>SVM &gt;</code> prompt.</dd></div>
+                </dl>
+                <p>The <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/VERSION.md">application branch</a> includes these three pieces. The higher-level compiler is still on the <a href="https://github.com/Xiaobai2-2022/scode/tree/svm_prod_1#scode-files">roadmap</a>.</p>
+              </div>
+            </section>
+            <section class="panel walkthrough" id="scode-vm" aria-labelledby="scode-vm-title">
+              <div class="panel-body">
+                <div class="lab-intro">
+                  <p class="label">SCode &nbsp; · &nbsp; Interactive walkthrough</p>
+                  <h3 id="scode-vm-title">Inside the virtual machine</h3>
+                  <p class="lead">Change the inputs and step through the addition one instruction at a time.</p>
+                </div>
+                <div role="region" class="workbench" aria-label="SCode instruction simulator">
+                  <div class="bench-title">
+                    <span class="label">Program inputs</span>
+                    <div class="operands">
+                      <label>First <input id="first" type="range" min="0" max="31" value="10"><output for="first">10</output></label>
+                      <label>Second <input id="second" type="range" min="0" max="31" value="5"><output for="second">5</output></label>
+                    </div>
+                  </div>
+                  <div class="lab-body">
+                    <div class="console">
+                      <div class="bar"><i></i>sum.sca <a id="save-program" href="projects/scode/sum.sca" download="sum.sca" aria-label="Download sum.sca with the selected inputs">Save ↓</a></div>
+                      <table class="program" aria-label="Encoded program">
+                        <thead><tr><th>PC</th><th>Assembly</th><th>Word</th></tr></thead>
+                        <tbody>
+                          <tr><td>00</td><td>addi 1 0 10</td><td>0x00A00093</td></tr>
+                          <tr><td>04</td><td>addi 2 0 5</td><td>0x00500113</td></tr>
+                          <tr><td>08</td><td>add 3 1 2</td><td>0x002081B3</td></tr>
+                          <tr><td>12</td><td>end</td><td>0x0000007F</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="machine" aria-live="polite" aria-atomic="true">
+                      <p id="pc" class="label">PC 00 · Ready</p>
+                      <dl id="registers">
+                        <div><dt>x0</dt><dd>0</dd></div>
+                        <div><dt>x1</dt><dd>0</dd></div>
+                        <div><dt>x2</dt><dd>0</dd></div>
+                        <div><dt>x3</dt><dd>0</dd></div>
+                      </dl>
+                      <p id="effect">The highlighted instruction runs next. It writes the first input to x1.</p>
+                    </div>
+                  </div>
+                  <div class="bench-controls">
+                    <button type="button" class="minor" id="undo" disabled>← Undo</button>
+                    <button type="button" class="plain" id="reset">Reset</button>
+                    <button type="button" class="advance" id="step">Step →</button>
+                  </div>
+                </div>
+                <p class="bench-note">This four-instruction demo resets when an input changes. PC is a decimal byte address.</p>
+                <noscript><p class="bench-note">Enable JavaScript to step through the program. The default values and example below are available offline.</p></noscript>
+              </div>
+            </section>
+            <section class="panel prose" id="encoding" aria-labelledby="encoding-title">
+              <div class="panel-body">
+                <h3 id="encoding-title">Why the third word stays the same</h3>
+                <p>Move either slider and watch the first two rows. Each <code>addi</code> instruction carries a constant, called an immediate, inside its 32-bit word. The <code>add</code> instruction only names registers. Changing their contents changes the sum without changing the instruction.</p>
+                <figure class="encoding">
+                  <div class="bits" aria-label="Fields in add 3 1 2">
+                    <span><small>funct7</small>0000000</span>
+                    <span><small>rs2</small>00010</span>
+                    <span><small>rs1</small>00001</span>
+                    <span><small>funct3</small>000</span>
+                    <span><small>rd</small>00011</span>
+                    <span><small>opcode</small>0110011</span>
+                  </div>
+                  <figcaption>Fields of <code>0x002081B3</code>, from the most significant bit to the least significant bit.</figcaption>
+                </figure>
+                <p>The source fields <code>rs1</code> and <code>rs2</code> select registers 1 and 2. The destination field <code>rd</code> selects register 3. The opcode and function fields select addition. With the default inputs, the interpreter reads 10 and 5 and writes 15 into <code>x3</code>.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="undo-step" aria-labelledby="undo-step-title">
+              <div class="panel-body">
+                <h3 id="undo-step-title">Step forward, then undo</h3>
+                <p>Run three steps from the start. The counter now points to byte 12 and <code>x3</code> holds the sum. Undo the addition. The counter returns to byte 8, the destination goes back to zero, and the two input registers keep their values.</p>
+                <figure class="state-comparison">
+                  <table aria-label="Default register values before and after undo">
+                    <thead><tr><th>Instruction</th><th>PC</th><th>x1</th><th>x2</th><th>x3</th></tr></thead>
+                    <tbody>
+                      <tr><th>Before add</th><td>08</td><td>10</td><td>5</td><td>0</td></tr>
+                      <tr><th>After add</th><td>12</td><td>10</td><td>5</td><td>15</td></tr>
+                      <tr><th>After undo</th><td>08</td><td>10</td><td>5</td><td>0</td></tr>
+                    </tbody>
+                  </table>
+                  <figcaption>With the default inputs, undo restores both the counter and the previous value of <code>x3</code>.</figcaption>
+                </figure>
+                <p>The fourth instruction, <code>end</code>, is specific to SCode. The virtual machine advances the program counter and sets its end flag. No further instruction is needed to compute the result.</p>
+              </div>
+            </section>
+            <section class="panel prose" id="commands" aria-labelledby="commands-title">
+              <div class="panel-body">
+                <h3 id="commands-title">Run the C++ application</h3>
+                <p>Save <code>sum.sca</code> from the <a href="#scode-vm">simulator</a> in SCode’s working directory. At the <code>SVM &gt;</code> prompt, use a fresh output name if <code>sum.scg</code> exists.</p>
+                <figure class="listing">
+                  <figcaption>SVM commands</figcaption>
+                  <pre><code>sc sum.sca sum.scg
+create sum.scg
+update
+update
+update
+undo</code></pre>
+                </figure>
+                <p>Use <code>update</code> to step, <code>display</code> to inspect state, and <code>help</code> to list commands.</p>
+                <div class="sources">
+                  <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/src/smakes/generate_code.cpp">Encoder ↗</a>
+                  <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/src/smakes/generate_state.cpp">Interpreter ↗</a>
+                  <a href="https://github.com/Xiaobai2-2022/scode/blob/svm_prod_1/src/app.cpp">CLI ↗</a>
+                </div>
+                <div class="closing">
+                  <a href="#scode"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg> Back to SCode</a>
+                  <a href="#about">Next · About me <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </article>
+      <section class="wrap about" id="about" tabindex="-1" aria-labelledby="bio">
+        <div>
+          <h2 id="bio">About me</h2>
+          <p class="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>University of Waterloo</p>
+        </div>
+        <div class="details">
+          <p>My graduate research focuses on serving large language models. I’m interested in the trade-off between throughput and latency. How can a server process long documents while still responding quickly to short, interactive requests?</p>
+          <p>I build software that lets me switch models without rewriting the application. In <a href="#snow">Snowflake</a>, my <a href="https://github.com/Xiaobai2-2022/snowflake/blob/main/packages/llm-client/src/llm_client/client.py">inference client</a> records latency and token usage for each request, so I can compare models on the same workload.</p>
+          <a class="more" href="https://github.com/Xiaobai2-2022?tab=repositories">All repositories <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Zhifan Li</span>
+    <a href="#home">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
