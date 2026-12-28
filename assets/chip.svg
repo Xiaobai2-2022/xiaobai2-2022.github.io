@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" shape-rendering="crispEdges">
+  <defs>
+    <g id="pins">
+      <path fill="#67340f" d="M5 0h3v5H5zm4 0h3v5H9zm5 0h3v5h-3zm4 0h3v5h-3z"/>
+      <path fill="#ffd78c" d="M6 1h1v3H6zm4 0h1v3h-1zm5 0h1v3h-1zm4 0h1v3h-1z"/>
+    </g>
+  </defs>
+  <use href="#pins"/><use href="#pins" transform="rotate(90 13 13)"/><use href="#pins" transform="rotate(180 13 13)"/><use href="#pins" transform="rotate(270 13 13)"/>
+  <path fill="#67340f" d="M5 3h16v1h1v1h1v16h-1v1h-1v1H5v-1H4v-1H3V5h1V4h1z"/>
+  <path fill="#f59132" d="M5 4h16v1h1v16h-1v1H5v-1H4V5h1z"/>
+  <path fill="#ffd383" d="M5 4h16v1H5zM4 5h1v15H4zM6 6h1v1H6z"/>
+  <path fill="#b7551f" d="M21 5h1v16h-1zM5 21h16v1H5z"/>
+  <path fill="#723312" d="M7 7h12v12H7z"/>
+  <path fill="#ffba50" d="M8 8h10v10H8z"/>
+  <path fill="#ffe0a2" d="M8 8h10v1H9v9H8z"/>
+  <path fill="#eb7727" d="M17 9h1v9H9v-1h8z"/>
+</svg>
